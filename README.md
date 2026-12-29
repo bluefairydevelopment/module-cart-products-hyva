@@ -17,9 +17,14 @@ Hyva theme companion for `BlueFairy_CartProducts` (`bluefairy/module-cart-produc
 
 ## Installation
 
+This companion is free and on public Packagist. The core module it extends,
+`bluefairy/module-cart-products`, is a paid extension. Install it first, from
+wherever you bought it: your Private Packagist repository, or the Adobe Commerce Marketplace with your
+Marketplace access keys. Without that, `composer require` stops because it cannot find the package.
+
 ```bash
 composer require bluefairy/module-cart-products-hyva
-php bin/magento module:enable BlueFairy_CartProductsHyva
+php bin/magento module:enable BlueFairy_CartProducts BlueFairy_CartProductsHyva
 php bin/magento setup:upgrade
 php -d memory_limit=2G bin/magento setup:di:compile
 ```
