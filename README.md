@@ -22,10 +22,26 @@ composer require bluefairy/module-cart-products-hyva
 php bin/magento module:enable BlueFairy_CartProductsHyva
 php bin/magento setup:upgrade
 php -d memory_limit=2G bin/magento setup:di:compile
-php bin/magento cache:flush
 ```
 
-Then rebuild the Hyvä theme's CSS (`npm run build` in the theme's `web/tailwind` directory), so that the utility classes this module's templates use are in the compiled stylesheet.
+Then rebuild the Hyvä theme's CSS, so that the utility classes this module's templates use are in the
+compiled stylesheet. Run your theme's build
+command, for example `npm run build`, in the theme's `web/tailwind` directory:
+
+```bash
+php bin/magento hyva:config:generate
+cd app/design/frontend/<Vendor>/<theme>/web/tailwind
+npm run build
+```
+
+Deploy static content after the stylesheet has been rebuilt, never before: in production mode the store
+serves the deployed copy. Back in the Magento project root:
+
+```bash
+# Production mode only
+php bin/magento setup:static-content:deploy
+php bin/magento cache:flush
+```
 
 ---
 

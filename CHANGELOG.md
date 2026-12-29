@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## Unreleased
 
+### Documentation
+
+- The installation steps now rebuild the theme stylesheet before static content is deployed. In production
+  mode a store that deploys first keeps serving the old stylesheet.
+
 ### Development
 
 - The repository now carries a Prettier config (`.prettierrc`), and its JavaScript, CSS and JSON files follow it. `.prettierrc` is export-ignored, so it is not in the package archive. No behaviour change.
